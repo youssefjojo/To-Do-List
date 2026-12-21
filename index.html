@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1c1714,#f4eeea);--mute:light-dark(#7a6e68,#a89d97);--line:light-dark(#efe6e1,#2b2422);--card:light-dark(#fff,#1e1917);--red:light-dark(#ff4f2e,#e0431f);--yel:#ffd23f;--soft:light-dark(#fff0eb,#2a1a15)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c1714;--mute:#7a6e68;--line:#efe6e1;--card:#fff;--red:#ff4f2e;--yel:#ffd23f;--soft:#fff0eb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141110;--ink:#f4eeea;--mute:#a89d97;--line:#2b2422;--card:#1e1917;--red:#e0431f;--soft:#2a1a15}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141110;--ink:#f4eeea;--mute:#a89d97;--line:#2b2422;--card:#1e1917;--red:#e0431f;--soft:#2a1a15}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:190px}
 h1,h2,.num{font-family:Rubik,"IBM Plex Sans Arabic",sans-serif}
@@ -47,7 +48,7 @@ header h1{font-size:44px;line-height:1.05;margin:0 0 6px;font-weight:800}
 .day{flex:none;scroll-snap-align:start;width:62px;min-height:82px;border:0;border-radius:18px;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.12);display:grid;place-items:center;padding:8px 4px;gap:0;position:relative}
 .day small{font-size:13px;color:var(--mute)}
 .day .num{font-size:24px;font-weight:700;line-height:1.1}
-.day i{position:absolute;top:6px;inset-inline-start:6px;min-width:20px;height:20px;border-radius:10px;background:var(--yel);color:#1c1714;font:700 12px/20px Rubik;font-style:normal;padding:0 5px}
+.day i{position:absolute;top:6px;right:6px;min-width:20px;height:20px;border-radius:10px;background:var(--yel);color:#1c1714;font:700 12px/20px Rubik;font-style:normal;padding:0 5px}
 .day[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .day[aria-pressed=true] small{color:inherit;opacity:.75}
 .day.all{width:74px}
@@ -74,7 +75,7 @@ li .mv{display:inline-block;font-size:13px;background:var(--soft);color:var(--re
 <main id="list" aria-live="polite"></main>
 
 <style>
-#add{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:5}
+#add{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:5}
 #add form{max-width:640px;margin:auto}
 .row{display:flex;gap:8px}
 #t{flex:1;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);min-height:48px}
@@ -112,7 +113,7 @@ li .mv{display:inline-block;font-size:13px;background:var(--soft);color:var(--re
 #es{background:var(--red);color:#fff}
 #ex{background:var(--soft);color:var(--red)}
 #ec{background:var(--line)}
-#toast{position:fixed;bottom:150px;inset-inline:16px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s;z-index:8}
+#toast{position:fixed;bottom:150px;left:16px;right:16px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s;z-index:8}
 #toast.on{transform:none;opacity:1;pointer-events:auto}
 #toast button{background:none;border:0;color:var(--yel);font-weight:700;min-height:40px;padding:0 6px}
 </style>
